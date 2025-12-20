@@ -41,17 +41,36 @@
         .app-card { background: white; border-radius: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.02); }
         .dark .app-card { background: #111; border: 1px solid #222; box-shadow: none; }
         .sos-glow { box-shadow: 0 10px 25px -5px rgba(255, 59, 48, 0.4); }
-    </style>
+   .branding {
+    position: absolute;
+    top: 14px;
+    
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    font-weight: bold;
+    color: #FF3B30;
+    z-index: 50;
+
+}
+   </style>
 </head>
 <body class="bg-bgGray dark:bg-black text-zinc-900 dark:text-white antialiased overflow-hidden">
 
     <div class="flex flex-col h-screen max-w-md mx-auto bg-white dark:bg-zinc-950 shadow-2xl relative overflow-hidden border-x border-zinc-100 dark:border-zinc-900">
-        
+        <div class="branding">
+           <div class="icon">
+            <img padding="14px" width="50px" height="auto" src="https://selfprotectapp.com/resources/common/self-p.png" alt="selfprotect">
+           </div>
+           </div> <br> <br>
         <!-- Header -->
         <header class="bg-white dark:bg-zinc-950 px-5 pt-4 pb-3 flex items-center justify-between sticky top-0 z-40">
             <div class="flex items-center gap-3">
+
+
+
                 <div class="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1615109398623-88346a601842?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Avatar" class="w-full h-full object-cover" onclick="switchView('profile')" style="cursor:pointer">
+                   <i class="fas fa-list"></i>
                 </div>
                 <div onclick="switchView('explore')" role="button" tabindex="0" style="cursor:pointer">
                     <div class="flex items-center gap-1">
@@ -61,8 +80,15 @@
                     <p id="headerLocation" class="text-sm font-extrabold text-zinc-900 dark:text-white leading-tight">Gulshan 2, Dhaka</p>
                 </div>
             </div>
+
+         
             <!-- Toast container (kept separate) -->
             <div class="flex gap-2">
+<button onclick="toggleTracking()" class="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center relative tap-active" aria-label="Notifications">
+                    <i class="fas fa-location text-zinc-600 dark:text-zinc-400"></i>
+                    <span id="notifBadge" class="absolute top-3 right-3 w-2 h-2 bg-primary rounded-full border-2 border-white dark:border-zinc-950"></span>
+                </button>
+
                   <button onclick="toggleNotifs()" class="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center relative tap-active" aria-label="Notifications">
                     <i class="far fa-bell text-zinc-600 dark:text-zinc-400"></i>
                     <span id="notifBadge" class="absolute top-3 right-3 w-2 h-2 bg-primary rounded-full border-2 border-white dark:border-zinc-950"></span>
@@ -369,7 +395,9 @@
                 <span class="text-[9px] font-extrabold uppercase tracking-widest">Help</span>
             </button>
             <button onclick="switchView('profile')" class="nav-btn flex flex-col items-center gap-1 text-zinc-400 tap-active">
-                <i class="fas fa-circle-user text-xl"></i>
+                 <div class="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1615109398623-88346a601842?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Avatar" class="w-full h-full object-cover" onclick="switchView('profile')" style="cursor:pointer">
+                </div>
                 <span class="text-[9px] font-extrabold uppercase tracking-widest">Profile</span>
             </button>
         </nav>
@@ -696,6 +724,10 @@
 function toggleSettings() {
             alert('Settings panel is under development.');
             document.getElementById('settingsPanel').classList.toggle('hidden');
+        }
+        function toggleTracking() {
+            alert('Location tracking settings are under development.');
+            document.getElementById('trackingPanel').classList.toggle('hidden');
         }
 
         function addNotif(msg) {
